@@ -1,0 +1,4870 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyAce for License — LP v1</title>
+  <style>
+    /* ══════════════════════════════════════════
+       RESET & BASE
+    ══════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ══════════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ══════════════════════════════════════════
+       SCROLL PROGRESS BAR
+    ══════════════════════════════════════════ */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc, #0ea5e9);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      width: 0%;
+      z-index: 999;
+      transition: width .1s linear;
+      box-shadow: 0 0 10px rgba(14, 165, 233, .6);
+    }
+
+
+    /* ══════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      right: 0;
+      background: rgba(2, 12, 27, .92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(56, 189, 248, .12);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      box-shadow: 0 2px 24px rgba(0, 0, 0, .4);
+    }
+
+    .nav-logo {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #f1f5f9;
+    }
+
+    .nav-logo span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(203, 213, 225, .8);
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, .08);
+    }
+
+    .nav-cta {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 26px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 14px rgba(14, 165, 233, .4);
+      transition: box-shadow .2s, transform .2s;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 3px 14px rgba(14, 165, 233, .35);
+      }
+
+      50% {
+        box-shadow: 0 6px 30px rgba(14, 165, 233, .6);
+      }
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      animation: none;
+      box-shadow: 0 8px 32px rgba(14, 165, 233, .55);
+    }
+
+    @media(max-width:640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 1: HERO — Dark Navy Redesign
+    ══════════════════════════════════════════ */
+    .hero {
+      min-height: 100svh;
+      background: #020c1b;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 背景グリッドライン */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(14, 165, 233, .05) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(14, 165, 233, .05) 60px);
+      pointer-events: none;
+    }
+
+    /* 背景グロー */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 20% 40%, rgba(2, 132, 199, .18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 60%, rgba(14, 165, 233, .1) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 100%, rgba(56, 189, 248, .12) 0%, transparent 55%);
+      pointer-events: none;
+      animation: hero-glow 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes hero-glow {
+      0% { opacity: .8; }
+      100% { opacity: 1; }
+    }
+
+    /* パーティクル */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, .5);
+      animation: float-up linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(0) scale(1); opacity: .6; }
+      100% { transform: translateY(-110vh) scale(.1); opacity: 0; }
+    }
+
+    /* 走査線エフェクト */
+    @keyframes scan-line {
+      0% { top: -2px; }
+      100% { top: 100%; }
+    }
+
+    /* 左カラム：テキストエリア */
+    .hero-left {
+      padding: 0 48px 0 clamp(24px, 5vw, 80px);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 右カラム：モックアップ */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(24px, 4vw, 60px) 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* アイブロウ */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, .35);
+      border-radius: 99px;
+      padding: 7px 18px;
+      margin-bottom: 28px;
+      background: rgba(56, 189, 248, .07);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      animation: blink 1.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .15; }
+    }
+
+    /* H1 */
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-bottom: 24px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc, #bae6fd, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* サブコピー */
+    .hero-sub {
+      font-size: clamp(.95rem, 1.4vw, 1.05rem);
+      color: rgba(203, 213, 225, .8);
+      max-width: 460px;
+      margin: 0 0 40px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* プランチップス */
+    .plan-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .plan-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .plan-chip:hover { transform: translateY(-2px); }
+
+    .chip-basic {
+      border-color: rgba(148, 163, 184, .3);
+      color: #94a3b8;
+      background: rgba(148, 163, 184, .06);
+    }
+
+    .chip-pro {
+      border-color: rgba(14, 165, 233, .5);
+      color: #38bdf8;
+      background: rgba(14, 165, 233, .1);
+      box-shadow: 0 0 16px rgba(14, 165, 233, .12);
+    }
+
+    .chip-ent {
+      border-color: rgba(167, 139, 250, .4);
+      color: #c084fc;
+      background: rgba(167, 139, 250, .08);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .chip-basic .chip-dot { background: #64748b; }
+    .chip-pro .chip-dot { background: #0ea5e9; }
+    .chip-ent .chip-dot { background: #a78bfa; }
+
+    /* CTAボタン群 */
+    .hero-cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, #0284c7, #0ea5e9, #38bdf8);
+      background-size: 200% auto;
+      color: #fff;
+      font-weight: 800;
+      font-size: .95rem;
+      padding: 16px 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(14, 165, 233, .5);
+      transition: transform .2s, box-shadow .2s, background-position .4s;
+      letter-spacing: .01em;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 36px rgba(14, 165, 233, .65);
+      background-position: right center;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.05);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 16px 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.18);
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      letter-spacing: .01em;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.4);
+    }
+
+    /* ── 信頼バー ── */
+    .trust-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      flex-wrap: wrap;
+    }
+
+    .trust-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .trust-stat strong {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #38bdf8;
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+
+    .trust-stat span {
+      font-size: 11px;
+      color: rgba(148,163,184,.7);
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 32px;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ── シミュレーター モックアップ ── */
+    .sim-mockup {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56,189,248,.2);
+      box-shadow:
+        0 0 0 1px rgba(56,189,248,.08),
+        0 24px 80px rgba(0,0,0,.6),
+        0 0 80px rgba(14,165,233,.12);
+      background: #0a1628;
+      position: relative;
+    }
+
+    /* ウィンドウクローム */
+    .sim-chrome {
+      background: #0d1f35;
+      border-bottom: 1px solid rgba(56,189,248,.15);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sim-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sim-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .sim-dots span:nth-child(1) { background: #ef4444; }
+    .sim-dots span:nth-child(2) { background: #f59e0b; }
+    .sim-dots span:nth-child(3) { background: #22c55e; }
+
+    .sim-title-bar {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(148,163,184,.6);
+      letter-spacing: .05em;
+    }
+
+    /* シミュレーター画面内容 */
+    .sim-screen {
+      background: #061221;
+      padding: 20px;
+      position: relative;
+      min-height: 320px;
+    }
+
+    /* 3Dビューエリア（疑似） */
+    .sim-viewport {
+      background: linear-gradient(180deg, #0a1f3d 0%, #061221 100%);
+      border: 1px solid rgba(14,165,233,.2);
+      border-radius: 8px;
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    /* 地面グリッド */
+    .sim-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background:
+        repeating-linear-gradient(90deg, rgba(14,165,233,.1) 0, rgba(14,165,233,.1) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(0deg, rgba(14,165,233,.1) 0, rgba(14,165,233,.1) 1px, transparent 1px, transparent 40px);
+      transform: perspective(200px) rotateX(30deg);
+      transform-origin: bottom center;
+    }
+
+    /* ドローン（CSS）*/
+    .sim-drone {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 20px;
+    }
+
+    .drone-body {
+      width: 24px;
+      height: 10px;
+      background: #38bdf8;
+      border-radius: 4px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px rgba(56,189,248,.8);
+    }
+
+    .drone-arm {
+      position: absolute;
+      width: 16px;
+      height: 2px;
+      background: rgba(148,163,184,.6);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .drone-arm.arm-l { right: 100%; margin-right: -4px; }
+    .drone-arm.arm-r { left: 100%; margin-left: -4px; }
+
+    .drone-rotor {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(56,189,248,.7);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: rotor-spin .3s linear infinite;
+    }
+
+    .drone-rotor.rot-l { right: 100%; margin-right: 2px; }
+    .drone-rotor.rot-r { left: 100%; margin-left: 2px; }
+
+    @keyframes rotor-spin {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    /* フライトパス */
+    .sim-path {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* スキャンライン */
+    .sim-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56,189,248,.4), transparent);
+      animation: scan-line 3s linear infinite;
+      top: 0;
+    }
+
+    /* HUD要素 */
+    .sim-hud {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+
+    .hud-pill {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: #38bdf8;
+      background: rgba(14,165,233,.12);
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .hud-pill.ok { color: #34d399; border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.08); }
+
+    /* 採点パネル */
+    .sim-score-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .score-card {
+      background: rgba(14,165,233,.06);
+      border: 1px solid rgba(14,165,233,.15);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .score-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(148,163,184,.5);
+      margin-bottom: 4px;
+    }
+
+    .score-val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+
+    .score-val.pass { color: #34d399; }
+    .score-val.warn { color: #f59e0b; }
+
+    .score-sub {
+      font-size: 9px;
+      color: rgba(148,163,184,.4);
+      margin-top: 2px;
+    }
+
+    /* ── レスポンシブ ── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 100px 24px 60px;
+      }
+      .hero-left {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-sub { max-width: 100%; }
+      .plan-chips, .hero-cta-group { justify-content: center; }
+      .trust-bar { justify-content: center; }
+      .hero-right {
+        padding: 40px 0 0;
+        width: 100%;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       SHARED SECTION STYLES
+    ══════════════════════════════════════════ */
+    .sec-head {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -.03em;
+      color: #0f172a;
+    }
+
+    .sec-sub {
+      font-size: 1.05rem;
+      color: #475569;
+      max-width: 520px;
+      margin: 0 auto 52px;
+    }
+
+    /* section-title / section-sub (wireframe-light 由来) */
+    .section-title {
+      font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: -.02em;
+      color: #0f172a;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: #475569;
+      max-width: 540px;
+      margin: 0 auto 52px;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 2: 動画
+    ══════════════════════════════════════════ */
+    .video-sec {
+      padding: 80px 24px;
+      background: #0f172a;
+      text-align: center;
+    }
+
+    .video-sec .sec-head {
+      color: #f1f5f9;
+    }
+
+    .video-sec .sec-sub {
+      color: rgba(241, 245, 249, .7);
+    }
+
+    .video-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .5);
+      background: #1e293b;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(14, 165, 233, .25);
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      color: #94a3b8;
+    }
+
+    .video-play-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 8px 32px rgba(14, 165, 233, .4);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .video-play-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 40px rgba(14, 165, 233, .6);
+    }
+
+    .video-placeholder p {
+      font-size: 14px;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 3: 主要機能紹介 (from wireframe-light)
+    ══════════════════════════════════════════ */
+    .features {
+      background: #ffffff;
+      padding: 80px 24px;
+    }
+
+    .features-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: flex-start;
+      margin-top: 64px;
+    }
+
+    .feature-row.reverse {
+      direction: rtl;
+    }
+
+    .feature-row.reverse>* {
+      direction: ltr;
+    }
+
+    .feature-screen {
+      background: #0f172a;
+      border: 1px solid rgba(14,165,233,.2);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.18);
+    }
+
+    .fs-chrome {
+      background: #1e293b;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fs-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .fs-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .fs-dots span:nth-child(1) { background: #ef4444; }
+    .fs-dots span:nth-child(2) { background: #f59e0b; }
+    .fs-dots span:nth-child(3) { background: #22c55e; }
+
+    .fs-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(148,163,184,.6);
+      letter-spacing: .04em;
+    }
+
+    .fs-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* シナリオリスト */
+    .fs-scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fs-scenario {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+
+    .fs-scenario.active {
+      background: rgba(14,165,233,.1);
+      border-color: rgba(14,165,233,.3);
+    }
+
+    .fs-scenario.dim { opacity: .5; }
+
+    .fs-sc-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fs-sc-badge {
+      font-size: 9px;
+      font-weight: 700;
+      background: rgba(14,165,233,.2);
+      color: #38bdf8;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .fs-sc-badge.two {
+      background: rgba(167,139,250,.2);
+      color: #c084fc;
+    }
+
+    .fs-sc-name { color: rgba(203,213,225,.8); }
+
+    .fs-sc-status {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(148,163,184,.5);
+      white-space: nowrap;
+    }
+
+    .fs-sc-status.pass { color: #34d399; }
+    .fs-sc-status.current { color: #f59e0b; }
+
+    /* 採点レポート */
+    .fs-score-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .fs-total-score {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .fs-score-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #38bdf8;
+      line-height: 1;
+    }
+
+    .fs-score-sub {
+      font-size: 11px;
+      color: rgba(148,163,184,.5);
+    }
+
+    .fs-verdict {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .pass-badge {
+      background: rgba(52,211,153,.15);
+      color: #34d399;
+      border: 1px solid rgba(52,211,153,.3);
+    }
+
+    .fs-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .fs-metric-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+    }
+
+    .fs-m-label {
+      color: rgba(148,163,184,.6);
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .fs-m-bar {
+      flex: 1;
+      height: 5px;
+      background: rgba(255,255,255,.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .fs-m-fill {
+      height: 100%;
+      background: #0ea5e9;
+      border-radius: 3px;
+      transition: width .8s ease;
+    }
+
+    .fs-m-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: #38bdf8;
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .fs-pdf-btn {
+      margin-top: 4px;
+      background: rgba(14,165,233,.12);
+      border: 1px solid rgba(14,165,233,.25);
+      color: #38bdf8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 0;
+      border-radius: 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* プロポ接続 */
+    .fs-connect-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #34d399;
+      background: rgba(52,211,153,.08);
+      border: 1px solid rgba(52,211,153,.2);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .fs-connect-dot {
+      width: 7px;
+      height: 7px;
+      background: #34d399;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    .fs-connect-label { color: #34d399; }
+
+    .fs-propo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fs-propo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .fs-propo-item.connected {
+      background: rgba(14,165,233,.06);
+      border-color: rgba(14,165,233,.15);
+    }
+
+    .fs-propo-name { color: rgba(203,213,225,.75); }
+
+    .fs-propo-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(148,163,184,.1);
+      color: rgba(148,163,184,.6);
+    }
+
+    .fs-propo-badge.ok {
+      background: rgba(52,211,153,.15);
+      color: #34d399;
+    }
+
+    /* バー共通 */
+    .fs-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+    }
+
+    .fs-bar-label {
+      color: rgba(148,163,184,.5);
+      white-space: nowrap;
+      width: 52px;
+      flex-shrink: 0;
+    }
+
+    .fs-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,.06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .fs-bar-fill {
+      height: 100%;
+      background: #0ea5e9;
+      border-radius: 2px;
+    }
+
+    .fs-bar-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(148,163,184,.5);
+      white-space: nowrap;
+    }
+
+    .fs-bar-val.on { color: #34d399; }
+
+    .feature-text {
+      padding-top: 16px;
+    }
+
+    .feature-text h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .feature-text p {
+      font-size: .95rem;
+      color: #475569;
+    }
+
+    .feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+
+      .feature-row,
+      .feature-row.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       PLAN SELECTOR TABS (共通UIパーツ)
+    ══════════════════════════════════════════ */
+    .plan-tabs {
+      display: flex;
+      gap: 0;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 5px;
+      width: fit-content;
+      margin: 0 auto 48px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .plan-tab {
+      padding: 10px 28px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      transition: background .25s, color .25s, box-shadow .25s;
+      white-space: nowrap;
+    }
+
+    .plan-tab.active-basic {
+      background: #fff;
+      color: #475569;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    }
+
+    .plan-tab.active-pro {
+      background: #0ea5e9;
+      color: #fff;
+      box-shadow: 0 2px 14px rgba(14, 165, 233, .35);
+    }
+
+    .plan-tab.active-ent {
+      background: #7c3aed;
+      color: #fff;
+      box-shadow: 0 2px 14px rgba(124, 58, 237, .35);
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 4: PERSONA
+    ══════════════════════════════════════════ */
+    .persona-sec {
+      padding: 96px 24px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .persona-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: left;
+      border: 2px solid;
+      position: relative;
+      cursor: pointer;
+      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s;
+    }
+
+    .persona-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .pc-basic {
+      border-color: #cbd5e1;
+    }
+
+    .pc-pro {
+      border-color: #0ea5e9;
+      box-shadow: 0 6px 36px rgba(14, 165, 233, .2);
+    }
+
+    .pc-ent {
+      border-color: #a78bfa;
+      box-shadow: 0 6px 36px rgba(167, 139, 250, .18);
+    }
+
+    .pc-pro:hover {
+      box-shadow: 0 16px 52px rgba(14, 165, 233, .35);
+    }
+
+    .pc-ent:hover {
+      box-shadow: 0 16px 52px rgba(167, 139, 250, .32);
+    }
+
+    .persona-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .pc-basic::before {
+      background: #cbd5e1;
+    }
+
+    .pc-pro::before {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .pc-ent::before {
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+    }
+
+    .persona-plan-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .pc-basic .persona-plan-label {
+      color: #94a3b8;
+    }
+
+    .pc-pro .persona-plan-label {
+      color: #0284c7;
+    }
+
+    .pc-ent .persona-plan-label {
+      color: #7c3aed;
+    }
+
+    .persona-icon {
+      font-size: 42px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .persona-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .persona-card p {
+      font-size: .86rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .persona-tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .p-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .pc-basic .p-tag {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .pc-pro .p-tag {
+      background: #eff8ff;
+      color: #0284c7;
+    }
+
+    .pc-ent .p-tag {
+      background: #faf5ff;
+      color: #7c3aed;
+    }
+
+    .persona-price {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pc-basic .persona-price {
+      color: #94a3b8;
+    }
+
+    .pc-pro .persona-price {
+      color: #0284c7;
+    }
+
+    .pc-ent .persona-price {
+      color: #7c3aed;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 5: COMPARISON
+    ══════════════════════════════════════════ */
+    .compare-sec {
+      padding: 96px 24px;
+      background: #ffffff;
+    }
+
+    .compare-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #compare {
+      scroll-margin-top: 68px;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 0;
+    }
+
+    .compare-table thead th {
+      padding: 18px 14px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .compare-table thead th:first-child {
+      text-align: left;
+    }
+
+    .th-feature {
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .th-plan {
+      font-weight: 900;
+      font-size: 14px;
+      transition: background .3s;
+    }
+
+    .th-basic {
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .th-pro {
+      color: #0284c7;
+      border: 2px solid #0ea5e9;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      background: #f0f9ff;
+    }
+
+    .th-ent {
+      color: #7c3aed;
+      border: 1px solid #ddd6fe;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .th-plan .plan-price {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 3px;
+    }
+
+    .th-plan .plan-price sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+
+    .recommended-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 5px;
+    }
+
+    .compare-table th.th-highlighted,
+    .compare-table td.td-highlighted {
+      background: #f0f9ff !important;
+    }
+
+    .compare-table th.th-highlighted.th-pro {
+      background: #e0f2fe !important;
+    }
+
+    .compare-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .compare-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: .88rem;
+      color: #475569;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .compare-table tbody td:first-child {
+      text-align: left;
+      color: #334155;
+    }
+
+    .td-basic {
+      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .td-pro {
+      border-left: 2px solid rgba(14, 165, 233, .25);
+      border-right: 2px solid rgba(14, 165, 233, .25);
+      text-align: center;
+      background: rgba(14, 165, 233, .02);
+    }
+
+    .td-ent {
+      border-left: 1px solid #ede9fe;
+      border-right: 1px solid #ede9fe;
+      text-align: center;
+    }
+
+    .compare-table tbody tr:last-child td.td-basic {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .compare-table tbody tr:last-child td.td-pro {
+      border-bottom: 2px solid rgba(14, 165, 233, .25);
+    }
+
+    .compare-table tbody tr:last-child td.td-ent {
+      border-bottom: 1px solid #ede9fe;
+    }
+
+    .cat-row td {
+      background: #f8fafc !important;
+      color: #94a3b8 !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 9px 14px !important;
+      border-bottom: none !important;
+    }
+
+    .check-yes-basic {
+      color: #94a3b8;
+      font-size: 17px;
+    }
+
+    .check-yes-pro {
+      color: #0ea5e9;
+      font-size: 17px;
+    }
+
+    .check-yes-ent {
+      color: #a78bfa;
+      font-size: 17px;
+    }
+
+    .check-no {
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+
+    .mobile-plan-panel {
+      display: none;
+      text-align: left;
+    }
+
+    .mobile-feat-list {
+      background: #fff;
+      border-radius: 16px;
+      border: 2px solid;
+      overflow: hidden;
+    }
+
+    .mobile-feat-list.pl-basic {
+      border-color: #e2e8f0;
+    }
+
+    .mobile-feat-list.pl-pro {
+      border-color: #0ea5e9;
+    }
+
+    .mobile-feat-list.pl-ent {
+      border-color: #a78bfa;
+    }
+
+    .mobile-feat-header {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid;
+    }
+
+    .pl-basic .mobile-feat-header {
+      border-color: #e2e8f0;
+    }
+
+    .pl-pro .mobile-feat-header {
+      border-color: #bae6fd;
+      background: #f0f9ff;
+    }
+
+    .pl-ent .mobile-feat-header {
+      border-color: #ede9fe;
+      background: #faf5ff;
+    }
+
+    .mobile-feat-header .mf-plan-name {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .pl-basic .mf-plan-name {
+      color: #475569;
+    }
+
+    .pl-pro .mf-plan-name {
+      color: #0284c7;
+    }
+
+    .pl-ent .mf-plan-name {
+      color: #7c3aed;
+    }
+
+    .mobile-feat-header .mf-price {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .pl-basic .mf-price {
+      color: #0f172a;
+    }
+
+    .pl-pro .mf-price {
+      color: #0284c7;
+    }
+
+    .pl-ent .mf-price {
+      color: #7c3aed;
+    }
+
+    .mobile-cat {
+      padding: 10px 22px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .mobile-feat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-top: 1px solid #f8fafc;
+      font-size: .88rem;
+    }
+
+    .mf-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .mf-label {
+      color: #334155;
+    }
+
+    .mf-label.muted {
+      color: #cbd5e1;
+      text-decoration: line-through;
+    }
+
+    .panel-fade {
+      animation: panelfade .3s ease;
+    }
+
+    @keyframes panelfade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media(max-width: 700px) {
+      .compare-table-wrap {
+        display: none;
+      }
+
+      .mobile-plan-panel {
+        display: block;
+      }
+    }
+
+    @media(min-width: 701px) {
+      .compare-table-wrap {
+        display: block;
+      }
+
+      .mobile-plan-panel {
+        display: none;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 6: PRICING CARDS
+    ══════════════════════════════════════════ */
+    .pricing-sec {
+      padding: 96px 24px;
+      background: #f0f9ff;
+      text-align: center;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 56px auto 0;
+    }
+
+    .price-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 38px 30px;
+      text-align: left;
+      border: 2px solid;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s, border-color .3s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-8px) scale(1.01);
+    }
+
+    .pc-b {
+      border-color: #cbd5e1;
+    }
+
+    .pc-p {
+      border-color: #0ea5e9;
+      box-shadow: 0 6px 36px rgba(14, 165, 233, .22);
+    }
+
+    .pc-e {
+      border-color: #a78bfa;
+      box-shadow: 0 6px 36px rgba(167, 139, 250, .18);
+    }
+
+    .pc-p:hover {
+      box-shadow: 0 20px 56px rgba(14, 165, 233, .4);
+    }
+
+    .pc-e:hover {
+      box-shadow: 0 20px 56px rgba(167, 139, 250, .35);
+    }
+
+    .price-card.card-selected {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .pc-b.card-selected {
+      border-color: #64748b;
+      box-shadow: 0 8px 32px rgba(100, 116, 139, .15);
+    }
+
+    .pc-p.card-selected {
+      border-color: #0284c7;
+      box-shadow: 0 8px 32px rgba(14, 165, 233, .3);
+    }
+
+    .pc-e.card-selected {
+      border-color: #7c3aed;
+      box-shadow: 0 8px 32px rgba(124, 58, 237, .25);
+    }
+
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 22px 22px 0 0;
+    }
+
+    .pc-b::before {
+      background: #cbd5e1;
+    }
+
+    .pc-p::before {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .pc-e::before {
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+    }
+
+    .popular-band {
+      position: absolute;
+      top: 0;
+      right: 24px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .price-card-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pc-b .price-card-label {
+      color: #94a3b8;
+    }
+
+    .pc-p .price-card-label {
+      color: #0284c7;
+    }
+
+    .pc-e .price-card-label {
+      color: #7c3aed;
+    }
+
+    .price-card h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .pc-b h3 {
+      color: #0f172a;
+    }
+
+    .pc-p h3 {
+      color: #0284c7;
+    }
+
+    .pc-e h3 {
+      color: #7c3aed;
+    }
+
+    .price-card .tagline {
+      font-size: .82rem;
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+
+    .price-card .amount {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .pc-b .amount {
+      color: #0f172a;
+    }
+
+    .pc-p .amount {
+      color: #0284c7;
+    }
+
+    .pc-e .amount {
+      color: #7c3aed;
+    }
+
+    .price-card .amount sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+
+    .price-card .tax-note {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+
+    .price-card .divider {
+      height: 1px;
+      background: #f1f5f9;
+      margin: 20px 0;
+    }
+
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .feat-list li {
+      font-size: .86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #475569;
+    }
+
+    .feat-list li .fi {
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .feat-list li.dimmed {
+      color: #cbd5e1;
+    }
+
+    .price-card-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: .95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      letter-spacing: .02em;
+    }
+
+    .price-card-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .pc-b .price-card-btn {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .pc-p .price-card-btn {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 3px 16px rgba(14, 165, 233, .28);
+    }
+
+    .pc-e .price-card-btn {
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+      color: #fff;
+      box-shadow: 0 3px 16px rgba(124, 58, 237, .28);
+    }
+
+    .pc-p .price-card-btn:hover {
+      box-shadow: 0 6px 28px rgba(14, 165, 233, .45);
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 7: 事例紹介 (from wireframe-light)
+    ══════════════════════════════════════════ */
+    .social {
+      background: #f0f9ff;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 920px;
+      margin: 0 auto 8px;
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, .08);
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 0;
+      padding: 32px 16px;
+      border-right: 1px solid #e0f2fe;
+      text-align: center;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: #0284c7;
+      text-shadow: 0 0 20px rgba(14, 165, 233, .3);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .testi-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
+    }
+
+    .testi-card p {
+      font-size: .9rem;
+      color: #334155;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .testi-card cite {
+      font-style: normal;
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 8: PLAN SELECTOR QUIZ
+    ══════════════════════════════════════════ */
+    .selector-sec {
+      padding: 96px 24px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .selector-box {
+      max-width: 660px;
+      margin: 48px auto 0;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 40px 36px;
+    }
+
+    .selector-box h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: #0f172a;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .q-opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      background: #fff;
+    }
+
+    .q-opt:hover {
+      border-color: #0ea5e9;
+      background: #f0f9ff;
+      box-shadow: 0 2px 12px rgba(14, 165, 233, .08);
+    }
+
+    .q-opt.selected-basic {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .q-opt.selected-pro {
+      border-color: #0ea5e9;
+      background: #f0f9ff;
+      box-shadow: 0 2px 14px rgba(14, 165, 233, .12);
+    }
+
+    .q-opt.selected-ent {
+      border-color: #a78bfa;
+      background: #faf5ff;
+      box-shadow: 0 2px 14px rgba(167, 139, 250, .1);
+    }
+
+    .q-opt-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .q-opt-text h4 {
+      font-size: .92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .q-opt-text p {
+      font-size: .8rem;
+      color: #94a3b8;
+    }
+
+    .q-opt-arrow {
+      margin-left: auto;
+      color: #cbd5e1;
+      font-size: 16px;
+      transition: color .2s;
+    }
+
+    .q-opt:hover .q-opt-arrow,
+    .q-opt.selected-pro .q-opt-arrow {
+      color: #0ea5e9;
+    }
+
+    .q-opt.selected-ent .q-opt-arrow {
+      color: #a78bfa;
+    }
+
+    .selector-result {
+      border-radius: 14px;
+      padding: 22px;
+      border: 1.5px solid #bae6fd;
+      background: #f0f9ff;
+      text-align: left;
+      transition: all .3s ease;
+    }
+
+    .selector-result.res-ent {
+      border-color: #ddd6fe;
+      background: #faf5ff;
+    }
+
+    .selector-result.res-basic {
+      border-color: #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .result-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 6px;
+    }
+
+    .selector-result.res-ent .result-label {
+      color: #7c3aed;
+    }
+
+    .selector-result.res-basic .result-label {
+      color: #64748b;
+    }
+
+    .result-plan {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #0284c7;
+      margin-bottom: 6px;
+    }
+
+    .selector-result.res-ent .result-plan {
+      color: #7c3aed;
+    }
+
+    .selector-result.res-basic .result-plan {
+      color: #475569;
+    }
+
+    .result-desc {
+      font-size: .86rem;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    .result-cta-btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 3px 14px rgba(14, 165, 233, .25);
+    }
+
+    .result-cta-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .selector-result.res-ent .result-cta-btn {
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+      box-shadow: 0 3px 14px rgba(124, 58, 237, .25);
+    }
+
+    .selector-result.res-basic .result-cta-btn {
+      background: #475569;
+      box-shadow: none;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 9: 動作環境
+    ══════════════════════════════════════════ */
+    .sysreq-sec {
+      padding: 80px 24px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .sysreq-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .sysreq-table-wrap {
+      margin-top: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
+    }
+
+    .sysreq-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    .sysreq-table thead th {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      padding: 16px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: left;
+    }
+
+    .sysreq-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .sysreq-table tbody tr:hover {
+      background: #f0f9ff;
+    }
+
+    .sysreq-table tbody td {
+      padding: 16px 24px;
+      font-size: .9rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .sysreq-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sysreq-table tbody td:first-child {
+      font-weight: 700;
+      color: #334155;
+      width: 200px;
+      white-space: nowrap;
+    }
+
+    .sysreq-table tbody td:last-child {
+      color: #475569;
+    }
+
+    .sysreq-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sysreq-icon::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      flex-shrink: 0;
+    }
+
+    .sysreq-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 10: TRIPLE CTA
+    ══════════════════════════════════════════ */
+    .cta-triple {
+      padding: 96px 24px;
+      background: linear-gradient(160deg, #0284c7 0%, #0ea5e9 60%, #38bdf8 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-triple::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+      pointer-events: none;
+    }
+
+    .cta-triple::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -60px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      pointer-events: none;
+    }
+
+    .cta-triple .sec-head {
+      color: #fff;
+    }
+
+    .cta-triple .sec-sub {
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .cta-triple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      max-width: 900px;
+      margin: 48px auto 0;
+    }
+
+    .cta-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 26px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .1);
+      transition: transform .3s;
+    }
+
+    .cta-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .cta-card-plan {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .cta-b .cta-card-plan {
+      color: #94a3b8;
+    }
+
+    .cta-p .cta-card-plan {
+      color: #0284c7;
+    }
+
+    .cta-e .cta-card-plan {
+      color: #7c3aed;
+    }
+
+    .cta-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .cta-card p {
+      font-size: .84rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .cta-card-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .cta-card-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-b .cta-card-btn {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .cta-p .cta-card-btn {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+    }
+
+    .cta-e .cta-card-btn {
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+      color: #fff;
+    }
+
+    /* ══════════════════════════════════════════
+       SEC 11: お問い合わせ (from wireframe-light)
+    ══════════════════════════════════════════ */
+    .contact-sec {
+      background: linear-gradient(160deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-sec::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+      pointer-events: none;
+    }
+
+    .contact-sec::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -60px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      pointer-events: none;
+    }
+
+    .contact-sec .section-title {
+      color: #fff;
+    }
+
+    .contact-sec .section-sub {
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .cta-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 860px;
+      margin: 40px auto 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 16px 60px rgba(0, 0, 0, .12);
+    }
+
+    @media (max-width: 640px) {
+      .cta-box {
+        padding: 32px 20px;
+      }
+    }
+
+    .cta-box h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .cta-box>p {
+      font-size: .9rem;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: #475569;
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group .input-mock {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      height: 44px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .form-privacy {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-privacy a {
+      color: #0284c7;
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: .04em;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, .35);
+    }
+
+    .security-badges {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sec-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    footer strong {
+      color: #64748b;
+    }
+
+    /* ══════════════════════════════════════════
+       ANNOUNCEMENT BAR
+    ══════════════════════════════════════════ */
+    .announce-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 20px;
+      background: linear-gradient(90deg, #c2410c, #ea580c, #f97316, #fb923c, #f97316, #ea580c, #c2410c);
+      background-size: 300% auto;
+      animation: announce-scroll 6s linear infinite;
+      box-shadow: 0 3px 16px rgba(234, 88, 12, .5);
+      overflow: hidden;
+    }
+
+    @keyframes announce-scroll {
+      to {
+        background-position: 300% center;
+      }
+    }
+
+    .announce-bar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg,
+          transparent 0px, transparent 80px,
+          rgba(255, 255, 255, .06) 80px, rgba(255, 255, 255, .06) 82px);
+      pointer-events: none;
+    }
+
+    .announce-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      color: #ea580c;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      animation: badge-pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes badge-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, .6);
+      }
+
+      50% {
+        box-shadow: 0 0 0 5px rgba(255, 255, 255, .0);
+      }
+    }
+
+    .announce-badge::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #ea580c;
+      border-radius: 50%;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    .announce-text {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: .02em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    }
+
+    .announce-text strong {
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .announce-sep {
+      color: rgba(255, 255, 255, .5);
+      font-size: 12px;
+    }
+
+    .announce-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, .2);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, .4);
+      white-space: nowrap;
+      transition: background .2s;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .announce-link:hover {
+      background: rgba(255, 255, 255, .35);
+    }
+
+    @media(max-width:640px) {
+      .announce-text .announce-detail {
+        display: none;
+      }
+
+      .announce-bar {
+        gap: 10px;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       JAPAN DRONE 2026 SECTION
+    ══════════════════════════════════════════ */
+    .jd-section {
+      min-height: 100svh;
+      background: #03071e;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 24px 100px;
+    }
+
+    /* グリッドライン */
+    .jd-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(249, 115, 22, .07) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(249, 115, 22, .07) 60px);
+      pointer-events: none;
+    }
+
+    /* グローオーブ */
+    .jd-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 45% at 15% 55%, rgba(249, 115, 22, .22) 0%, transparent 58%),
+        radial-gradient(ellipse 45% 55% at 82% 28%, rgba(14, 165, 233, .16) 0%, transparent 58%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(234, 88, 12, .14) 0%, transparent 58%);
+      pointer-events: none;
+      animation: jd-glow 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes jd-glow {
+      0% {
+        opacity: .7;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .jd-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .jd-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #f97316;
+      border: 1.5px solid rgba(249, 115, 22, .4);
+      border-radius: 99px;
+      padding: 7px 22px;
+      margin-bottom: 32px;
+      background: rgba(249, 115, 22, .08);
+      box-shadow: 0 0 20px rgba(249, 115, 22, .15);
+    }
+
+    .jd-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #f97316;
+      border-radius: 50%;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    .jd-brand-line {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 800;
+      color: rgba(255, 255, 255, .5);
+      letter-spacing: .12em;
+      margin-bottom: 8px;
+    }
+
+    .jd-brand-line span {
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .jd-title {
+      font-size: clamp(3.5rem, 13vw, 9rem);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.05em;
+      background: linear-gradient(90deg, #f97316, #fb923c, #fdba74, #f97316);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+      filter: drop-shadow(0 0 30px rgba(249, 115, 22, .4));
+      margin-bottom: 4px;
+    }
+
+    .jd-subtitle {
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: .06em;
+      margin-bottom: 48px;
+      opacity: .9;
+    }
+
+    /* イベント情報カード */
+    .jd-info-grid {
+      display: flex;
+      justify-content: center;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .jd-info-item {
+      flex: 1;
+      min-width: 140px;
+      padding: 24px 20px;
+      border-right: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .jd-info-item:last-child {
+      border-right: none;
+    }
+
+    .jd-info-icon {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .jd-info-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .35);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .jd-info-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    .jd-info-value.orange {
+      color: #f97316;
+    }
+
+    /* カウントダウン */
+    .jd-countdown {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .jd-count-block {
+      background: rgba(249, 115, 22, .08);
+      border: 1px solid rgba(249, 115, 22, .3);
+      border-radius: 14px;
+      padding: 18px 22px;
+      min-width: 88px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(249, 115, 22, .12);
+    }
+
+    .jd-count-num {
+      display: block;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      color: #f97316;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 24px rgba(249, 115, 22, .55);
+    }
+
+    .jd-count-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      color: rgba(255, 255, 255, .38);
+      margin-top: 6px;
+    }
+
+    .jd-count-sep {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: rgba(249, 115, 22, .35);
+      padding-top: 16px;
+      line-height: 1;
+    }
+
+    /* CTAボタン */
+    .jd-ctas {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .jd-btn-main {
+      display: inline-block;
+      background: linear-gradient(90deg, #c2410c, #ea580c, #f97316, #fb923c);
+      background-size: 200% auto;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 18px 40px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 30px rgba(249, 115, 22, .45);
+      transition: transform .2s, box-shadow .2s, background-position .4s;
+      text-decoration: none;
+    }
+
+    .jd-btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 44px rgba(249, 115, 22, .65);
+      background-position: right center;
+    }
+
+    .jd-btn-ghost {
+      background: rgba(255, 255, 255, .07);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 18px 36px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, .22);
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+
+    .jd-btn-ghost:hover {
+      background: rgba(255, 255, 255, .14);
+      border-color: rgba(255, 255, 255, .5);
+    }
+
+    /* スクロールヒント */
+    .jd-scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, .3);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .jd-scroll-bar {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(249, 115, 22, .7), transparent);
+      animation: jd-bar 2s ease-in-out infinite;
+    }
+
+    @keyframes jd-bar {
+
+      0%,
+      100% {
+        opacity: .5;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(.6);
+      }
+    }
+
+    /* パーティクル */
+    #jd-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       PAIN SECTION（課題提示）
+    ══════════════════════════════════════════ */
+    .pain-sec {
+      background: #f8fafc;
+      padding: 96px 24px;
+      text-align: center;
+    }
+    .pain-inner { max-width: 960px; margin: 0 auto; }
+    .pain-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #dc2626;
+      background: rgba(220,38,38,.07);
+      border: 1px solid rgba(220,38,38,.2);
+      border-radius: 99px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+    }
+    .pain-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 56px;
+      text-align: left;
+    }
+    .pain-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .pain-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.08); }
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+    .pain-num {
+      font-size: 11px; font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase; color: #ef4444; margin-bottom: 12px; display: block;
+    }
+    .pain-card h3 {
+      font-size: 1.05rem; font-weight: 800; color: #0f172a;
+      margin-bottom: 12px; line-height: 1.4;
+    }
+    .pain-card p { font-size: .88rem; color: #64748b; line-height: 1.75; margin-bottom: 20px; }
+    .pain-flow { display: flex; flex-direction: column; gap: 7px; }
+    .pain-flow-step { display: flex; align-items: flex-start; gap: 10px; font-size: .82rem; line-height: 1.5; }
+    .pf-badge {
+      flex-shrink: 0; font-size: 9px; font-weight: 800; letter-spacing: .06em;
+      padding: 2px 8px; border-radius: 4px; margin-top: 2px; white-space: nowrap;
+    }
+    .pf-problem .pf-badge { background: #fee2e2; color: #b91c1c; }
+    .pf-feature .pf-badge { background: #dbeafe; color: #1d4ed8; }
+    .pf-result  .pf-badge { background: #d1fae5; color: #065f46; }
+    .pf-problem .pf-text { color: #94a3b8; }
+    .pf-feature .pf-text { color: #334155; font-weight: 600; }
+    .pf-result  .pf-text { color: #065f46; font-weight: 700; }
+    .solution-banner {
+      margin-top: 56px;
+      background: linear-gradient(135deg, #020c1b 0%, #0b3a68 55%, #0284c7 100%);
+      border-radius: 20px;
+      padding: 40px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .solution-banner::after {
+      content: '';
+      position: absolute; right: -60px; bottom: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,189,248,.2), transparent 70%);
+      pointer-events: none;
+    }
+    .solution-banner h3 { font-size: 1.3rem; font-weight: 900; color: #fff; margin-bottom: 10px; line-height: 1.4; }
+    .solution-banner p { font-size: .92rem; color: rgba(203,213,225,.8); line-height: 1.7; }
+    .solution-badges { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
+    .sol-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px; padding: 12px 16px; white-space: nowrap;
+    }
+    .sol-badge-icon { font-size: 18px; flex-shrink: 0; }
+    .sol-badge-text { font-size: .82rem; font-weight: 700; color: #e2e8f0; }
+    @media (max-width: 640px) {
+      .solution-banner { grid-template-columns: 1fr; padding: 28px 24px; }
+    }
+
+    /* ══════════════════════════════════════════
+       FAQ SECTION
+    ══════════════════════════════════════════ */
+    .faq-sec { background: #fff; padding: 96px 24px; text-align: center; }
+    .faq-inner { max-width: 760px; margin: 0 auto; }
+    .faq-list { margin-top: 52px; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .faq-item {
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 14px; overflow: hidden; transition: box-shadow .2s;
+    }
+    .faq-item:hover { box-shadow: 0 4px 20px rgba(14,165,233,.1); }
+    .faq-q {
+      width: 100%; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px;
+      padding: 22px 24px; background: none; border: none;
+      cursor: pointer; text-align: left; font-family: inherit;
+    }
+    .faq-q-text {
+      font-size: .97rem; font-weight: 700; color: #0f172a;
+      line-height: 1.45; display: flex; align-items: flex-start; gap: 12px;
+    }
+    .faq-q-badge {
+      flex-shrink: 0; font-size: 11px; font-weight: 800;
+      color: #0284c7; background: #dbeafe; border-radius: 6px;
+      padding: 2px 8px; margin-top: 1px; letter-spacing: .04em;
+    }
+    .faq-icon {
+      flex-shrink: 0; width: 24px; height: 24px;
+      background: #e0f2fe; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #0284c7; font-weight: 700;
+      line-height: 1;
+      transition: transform .3s, background .2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: #0284c7; color: #fff; }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1), padding .3s;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 22px; }
+    .faq-a p {
+      font-size: .9rem; color: #475569; line-height: 1.8;
+      padding-left: 16px; border-left: 2px solid #bae6fd; margin: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       WAVE DIVIDERS
+    ══════════════════════════════════════════ */
+    .wave-divider {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-bottom: -1px;
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+      height: 64px;
+    }
+
+    /* ══════════════════════════════════════════
+       NAV ACTIVE STATE
+    ══════════════════════════════════════════ */
+    .nav-links a.nav-active {
+      color: #38bdf8;
+      background: rgba(56,189,248,.1);
+    }
+
+    /* ══════════════════════════════════════════
+       COMPREHENSIVE SP RESPONSIVE
+    ══════════════════════════════════════════ */
+
+    /* ─ 375px〜640px : スマートフォン ─ */
+    @media (max-width: 640px) {
+
+      /* ナビ */
+      nav {
+        padding: 10px 16px;
+        top: 40px;
+      }
+      .nav-cta {
+        font-size: 12px;
+        padding: 9px 14px;
+      }
+
+      /* ヒーロー内部 */
+      .hero {
+        padding: 90px 20px 52px;
+      }
+      .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+      }
+      .plan-chips {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .plan-chip {
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 10px;
+      }
+      .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-main, .btn-ghost {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+      .trust-bar {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding-top: 24px;
+        margin-top: 28px;
+      }
+      .trust-divider { width: 40px; height: 1px; }
+      .trust-stat { align-items: center; text-align: center; }
+      .trust-stat strong { font-size: 1.5rem; }
+
+      /* シミュレーターモックアップ */
+      .sim-mockup { border-radius: 12px; }
+      .sim-screen { padding: 14px; }
+      .sim-viewport { height: 140px; }
+      .sim-score-row { grid-template-columns: 1fr; gap: 6px; }
+      .score-card { padding: 8px 10px; display: flex; align-items: center; gap: 10px; }
+      .score-val { font-size: 1.1rem; }
+      .hud-pill { font-size: 8px; padding: 2px 6px; }
+      .hero-right { padding: 32px 0 0; }
+
+      /* アナウンスバー */
+      .announce-bar { height: 40px; gap: 8px; padding: 0 12px; }
+      nav { top: 40px; }
+
+      /* Japan Droneカウントダウン */
+      .jd-countdown { gap: 4px; margin-bottom: 36px; }
+      .jd-count-block { padding: 12px 10px; min-width: 60px; border-radius: 10px; }
+      .jd-count-num { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+      .jd-count-sep { font-size: 1.6rem; padding-top: 10px; }
+      .jd-section { padding: 110px 16px 80px; }
+      .jd-info-grid { flex-direction: column; gap: 0; }
+      .jd-info-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.06); padding: 12px 16px; }
+      .jd-btn-main, .jd-btn-ghost { font-size: .88rem; padding: 14px 24px; }
+
+      /* 課題提示 */
+      .pain-sec { padding: 64px 20px; }
+      .pain-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+      .solution-banner { padding: 28px 20px; }
+      .solution-banner h3 { font-size: 1.1rem; }
+
+      /* 機能紹介 SP */
+      .features { padding: 64px 20px; }
+      .feature-row { gap: 36px; margin-top: 44px; }
+      .fs-body { padding: 10px 12px; gap: 7px; }
+      .fs-scenario { padding: 5px 8px; }
+      .fs-scenario-list { gap: 4px; }
+      .fs-sc-name { font-size: 10px; }
+      .fs-score-num { font-size: 1.6rem; }
+      .fs-m-label { width: 56px; font-size: 9px; }
+      .fs-propo-item { padding: 5px 8px; }
+      .fs-propo-name { font-size: 10px; }
+
+      /* ペルソナ */
+      .persona-sec { padding: 64px 20px; }
+      .persona-card { padding: 24px 20px; }
+
+      /* プランタブ — 横スクロール対応 */
+      .plan-tabs {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+        scrollbar-width: none;
+      }
+      .plan-tabs::-webkit-scrollbar { display: none; }
+      .plan-tab { padding: 9px 18px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+
+      /* プライシング */
+      .pricing-sec { padding: 64px 20px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+      .price-card { padding: 24px 20px; border-radius: 18px; }
+      .price-card .amount { font-size: 1.8rem; }
+
+      /* 実績数値 SP縦並び */
+      .social { padding: 60px 20px; }
+      .stats-row { flex-direction: column; border-radius: 12px; }
+      .stat-item { border-right: none; border-bottom: 1px solid #e0f2fe; padding: 20px 16px; }
+      .stat-item:last-child { border-bottom: none; }
+      .stat-item strong { font-size: 2rem; }
+
+      /* 証言 */
+      .testimonials { grid-template-columns: 1fr; }
+
+      /* 診断セレクター */
+      .selector-sec { padding: 64px 20px; }
+      .selector-box { padding: 28px 20px; border-radius: 16px; }
+
+      /* 動作環境 */
+      .sysreq-sec { padding: 64px 20px; }
+      .sysreq-table tbody td:first-child { width: 100px; font-size: .8rem; }
+      .sysreq-table tbody td:last-child { font-size: .82rem; }
+
+      /* FAQ */
+      .faq-sec { padding: 64px 20px; }
+      .faq-q { padding: 18px 16px; }
+      .faq-q-text { font-size: .9rem; }
+      .faq-item.open .faq-a { padding: 0 16px 18px; }
+      .faq-a p { padding-left: 10px; }
+
+      /* CTA */
+      .cta-triple { padding: 64px 20px; }
+      .cta-triple-grid { gap: 14px; }
+      .cta-card { padding: 24px 20px; }
+
+      /* お問い合わせ */
+      .contact-sec { padding: 60px 20px; }
+      .cta-box { padding: 28px 20px; }
+
+      /* ウェーブ */
+      .wave-divider svg { height: 40px; }
+    }
+
+    /* ─ 641px〜900px : タブレット補完 ─ */
+    @media (min-width: 641px) and (max-width: 900px) {
+      .hero { padding: 110px 32px 64px; }
+      .plan-chips { flex-wrap: wrap; justify-content: center; }
+      .sim-score-row { grid-template-columns: 1fr 1fr 1fr; }
+      .trust-bar { gap: 20px; }
+      .pain-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row { flex-wrap: wrap; }
+      .stat-item { min-width: 140px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 56px auto 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="progress-bar"></div>
+
+  <!-- ════════════════════════════════════
+     ANNOUNCEMENT BAR
+════════════════════════════════════ -->
+  <div class="announce-bar">
+    <span class="announce-badge">出展決定</span>
+    <p class="announce-text">
+      <strong>🚁 Japan Drone 2026</strong>
+      <span class="announce-detail">
+        <span class="announce-sep"> ｜ </span>2026年6月3日（水）〜 6月5日（金）
+        <span class="announce-sep"> ｜ </span>幕張メッセ
+        <span class="announce-sep"> ｜ </span>ブース番号 未定
+      </span>
+    </p>
+    <a href="https://ssl.japan-drone.com/" target="_blank" rel="noopener" class="announce-link">公式サイト →</a>
+  </div>
+
+  <!-- ════════════════════════════════════
+     NAV
+════════════════════════════════════ -->
+  <nav>
+    <div class="nav-logo"><img src="logo.png" alt="SkyAce" style="height:36px; vertical-align:middle;"></div>
+    <div class="nav-links">
+      <a href="#persona">プランの選び方</a>
+      <a href="#compare">機能比較</a>
+      <a href="#pricing">料金</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+    <button class="nav-cta"
+      onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">無料体験版を入手する</button>
+  </nav>
+
+  <!-- ════════════════════════════════════
+     JAPAN DRONE 2026 SECTION
+════════════════════════════════════ -->
+  <section class="jd-section">
+    <div id="jd-particles"></div>
+    <div class="jd-inner">
+      <div class="jd-eyebrow">Exhibition 2026 — 出展決定</div>
+      <p class="jd-brand-line"><span>SkyAce for License</span> が出展します</p>
+      <h2 class="jd-title">Japan<br>Drone</h2>
+      <p class="jd-subtitle">2026</p>
+
+      <div class="jd-info-grid">
+        <div class="jd-info-item">
+          <span class="jd-info-icon">📅</span>
+          <span class="jd-info-label">DATE</span>
+          <span class="jd-info-value">2026年6月3日（水）<br>〜 6月5日（金）</span>
+        </div>
+        <div class="jd-info-item">
+          <span class="jd-info-icon">📍</span>
+          <span class="jd-info-label">VENUE</span>
+          <span class="jd-info-value">幕張メッセ</span>
+        </div>
+        <div class="jd-info-item">
+          <span class="jd-info-icon">🎯</span>
+          <span class="jd-info-label">BOOTH</span>
+          <span class="jd-info-value orange">未定</span>
+        </div>
+      </div>
+
+      <div class="jd-countdown">
+        <div class="jd-count-block">
+          <span class="jd-count-num" id="jd-days">--</span>
+          <span class="jd-count-label">DAYS</span>
+        </div>
+        <div class="jd-count-sep">:</div>
+        <div class="jd-count-block">
+          <span class="jd-count-num" id="jd-hours">--</span>
+          <span class="jd-count-label">HOURS</span>
+        </div>
+        <div class="jd-count-sep">:</div>
+        <div class="jd-count-block">
+          <span class="jd-count-num" id="jd-mins">--</span>
+          <span class="jd-count-label">MINS</span>
+        </div>
+        <div class="jd-count-sep">:</div>
+        <div class="jd-count-block">
+          <span class="jd-count-num" id="jd-secs">--</span>
+          <span class="jd-count-label">SECS</span>
+        </div>
+      </div>
+
+      <div class="jd-ctas">
+        <a href="https://ssl.japan-drone.com/" target="_blank" rel="noopener" class="jd-btn-main">🚁 公式サイトを見る →</a>
+        <button class="jd-btn-ghost"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">事前に体験版を入手する</button>
+      </div>
+    </div>
+    <div class="jd-scroll-hint">
+      <div class="jd-scroll-bar"></div>
+      SCROLL
+    </div>
+  </section>
+
+  <!-- wave: jd-section(#03071e) → hero(#020c1b) — ダーク同士なので薄いライン区切り -->
+  <div style="background:#03071e; border-bottom: 1px solid rgba(14,165,233,.12); height:1px;"></div>
+
+  <!-- ════════════════════════════════════
+     SEC 1: HERO — Dark Navy 2-column
+════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div id="particles-container"></div>
+
+    <!-- 左カラム：テキスト -->
+    <div class="hero-left reveal">
+      <span class="hero-eyebrow">国土交通省 登録講習機関向け ／ 国家資格対応</span>
+      <h1>合格率を上げる、<br><span class="grad-text">唯一のシミュレーター。</span></h1>
+      <p class="hero-sub">
+        一等・二等の実技試験基準に完全準拠。<br>
+        自動採点と詳細レポートで、スクールの指導品質を次のステージへ。
+      </p>
+
+      <div class="plan-chips">
+        <div class="plan-chip chip-basic" onclick="switchPlan('basic')"><span class="chip-dot"></span>Basic — ¥385,000</div>
+        <div class="plan-chip chip-pro" onclick="switchPlan('pro')"><span class="chip-dot"></span>Pro — ¥880,000</div>
+        <div class="plan-chip chip-ent" onclick="switchPlan('ent')"><span class="chip-dot"></span>Enterprise — ¥1,100,000〜</div>
+      </div>
+
+      <div class="hero-cta-group">
+        <button class="btn-main" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">▶ 無料体験版をダウンロード</button>
+        <button class="btn-ghost" onclick="document.getElementById('compare').scrollIntoView({behavior:'smooth'})">プランを比較する ↓</button>
+      </div>
+
+      <!-- 信頼バー -->
+      <div class="trust-bar">
+        <div class="trust-stat">
+          <strong>93<span style="font-size:1rem">%</span></strong>
+          <span>合格率改善を実感</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-stat">
+          <strong>120<span style="font-size:1rem">+</span></strong>
+          <span>導入スクール数</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-stat">
+          <strong>4.8<span style="font-size:1rem">/5</span></strong>
+          <span>顧客満足度スコア</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-stat">
+          <strong>-32<span style="font-size:1rem">%</span></strong>
+          <span>実機コスト削減</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右カラム：シミュレーターモックアップ -->
+    <div class="hero-right reveal" style="transition-delay:.15s">
+      <div class="sim-mockup">
+        <!-- ウィンドウクローム -->
+        <div class="sim-chrome">
+          <div class="sim-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="sim-title-bar">SkyAce for License — 実技試験シミュレーター</div>
+        </div>
+
+        <!-- メインスクリーン -->
+        <div class="sim-screen">
+          <!-- 3Dビューポート -->
+          <div class="sim-viewport">
+            <div class="sim-ground"></div>
+
+            <!-- フライトパスSVG -->
+            <svg class="sim-path" viewBox="0 0 540 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+              <path d="M 60 140 L 100 80 L 200 60 L 300 60 L 400 80 L 440 140" stroke="rgba(56,189,248,.25)" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+              <circle cx="100" cy="80" r="5" fill="none" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+              <circle cx="200" cy="60" r="5" fill="none" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+              <circle cx="300" cy="60" r="5" fill="none" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+              <circle cx="400" cy="80" r="5" fill="none" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+              <!-- 通過済みパス（明るい） -->
+              <path d="M 60 140 L 100 80 L 200 60 L 270 60" stroke="rgba(52,211,153,.7)" stroke-width="2" fill="none"/>
+              <circle cx="270" cy="60" r="4" fill="rgba(52,211,153,.9)"/>
+            </svg>
+
+            <!-- ドローン -->
+            <div class="sim-drone" style="left:50%;top:35%;">
+              <div class="drone-body"></div>
+              <div class="drone-arm arm-l"></div>
+              <div class="drone-arm arm-r"></div>
+              <div class="drone-rotor rot-l"></div>
+              <div class="drone-rotor rot-r"></div>
+            </div>
+
+            <!-- HUD -->
+            <div class="sim-hud">
+              <span class="hud-pill ok">● RECORDING</span>
+              <span class="hud-pill">ALT 15.2m</span>
+              <span class="hud-pill">SPEED 2.1m/s</span>
+            </div>
+
+            <!-- 試験官音声インジケーター -->
+            <div style="position:absolute;bottom:10px;left:12px;display:flex;align-items:center;gap:6px;">
+              <div style="width:6px;height:6px;background:#34d399;border-radius:50%;animation:blink 1.2s ease-in-out infinite;"></div>
+              <span style="font-size:9px;color:rgba(148,163,184,.6);font-weight:700;letter-spacing:.08em;">試験官音声 ガイド中...</span>
+            </div>
+
+            <div class="sim-scan"></div>
+          </div>
+
+          <!-- 採点パネル -->
+          <div class="sim-score-row">
+            <div class="score-card">
+              <div class="score-label">総合スコア</div>
+              <div class="score-val pass">87</div>
+              <div class="score-sub">/ 100点</div>
+            </div>
+            <div class="score-card">
+              <div class="score-label">マニューバ精度</div>
+              <div class="score-val">92<span style="font-size:.7rem">%</span></div>
+              <div class="score-sub">合格ライン 80%</div>
+            </div>
+            <div class="score-card">
+              <div class="score-label">試験進捗</div>
+              <div class="score-val warn">3<span style="font-size:.7rem">/8</span></div>
+              <div class="score-sub">残り 5 項目</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: hero(#020c1b) → video-sec(#0f172a) — 色が近いため細いトランジション -->
+  <div class="wave-divider" style="background:#020c1b;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,20 C240,60 480,0 720,28 C960,56 1200,8 1440,32 L1440,64 L0,64 Z" fill="#0f172a" />
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════════
+     SEC 2: 製品紹介動画
+════════════════════════════════════ -->
+  <section class="video-sec">
+    <h2 class="sec-head reveal">SkyAceを見てください。</h2>
+    <p class="sec-sub reveal">実際のシミュレーター画面・採点レポート・プロポ接続の流れを2分でご紹介します。</p>
+    <div class="video-wrap reveal">
+      <iframe src="https://www.youtube.com/embed/ohhN3U_eAKA" title="SkyAce for License 製品紹介動画" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+        style="width:100%; height:100%; position:absolute; top:0; left:0; border-radius:12px;"></iframe>
+    </div>
+  </section>
+
+  <!-- wave: video-sec(#0f172a) → pain(#f8fafc) -->
+  <div class="wave-divider" style="background:#0f172a;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,0 720,64 1080,24 C1260,8 1380,48 1440,40 L1440,64 L0,64 Z" fill="#f8fafc" />
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════════
+     SEC 2.5: 課題提示セクション
+════════════════════════════════════ -->
+  <section class="pain-sec">
+    <div class="pain-inner">
+      <span class="pain-eyebrow">よくある現場の課題</span>
+      <h2 class="sec-head reveal">「感覚頼り」の指導が、<br>スクールの成長を止めている。</h2>
+      <p class="sec-sub reveal">ドローンスクールが抱える3つの構造的な課題。SkyAceはそれぞれに対して、具体的な解決策を持っています。</p>
+
+      <div class="pain-grid">
+
+        <!-- 課題1 -->
+        <div class="pain-card reveal">
+          <span class="pain-num">● Pain 01</span>
+          <h3>試験対策が<br>教官ごとにバラバラになる</h3>
+          <p>教官によって説明の質や基準が異なると、生徒の理解度と試験準備の精度にばらつきが生じます。</p>
+          <div class="pain-flow">
+            <div class="pain-flow-step pf-problem">
+              <span class="pf-badge">課題</span>
+              <span class="pf-text">試験基準の説明が属人的になりやすい</span>
+            </div>
+            <div class="pain-flow-step pf-feature">
+              <span class="pf-badge">機能</span>
+              <span class="pf-text">国家資格基準準拠の実技試験シナリオを標準収録</span>
+            </div>
+            <div class="pain-flow-step pf-result">
+              <span class="pf-badge">結果</span>
+              <span class="pf-text">指導の標準化が進み、教官間の差がなくなる</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 課題2 -->
+        <div class="pain-card reveal" style="transition-delay:.1s">
+          <span class="pain-num">● Pain 02</span>
+          <h3>採点結果を<br>データで説明できない</h3>
+          <p>「なぜ不合格なのか」「どこを改善すべきか」を感覚でしか伝えられず、生徒の納得感が得られません。</p>
+          <div class="pain-flow">
+            <div class="pain-flow-step pf-problem">
+              <span class="pf-badge">課題</span>
+              <span class="pf-text">採点が曖昧で根拠のある説明ができない</span>
+            </div>
+            <div class="pain-flow-step pf-feature">
+              <span class="pf-badge">機能</span>
+              <span class="pf-text">自動採点・飛行ログ保存・詳細レポートPDF出力</span>
+            </div>
+            <div class="pain-flow-step pf-result">
+              <span class="pf-badge">結果</span>
+              <span class="pf-text">データで示せる説明が生徒の信頼と合格率を高める</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 課題3 -->
+        <div class="pain-card reveal" style="transition-delay:.2s">
+          <span class="pain-num">● Pain 03</span>
+          <h3>実機訓練のコストと<br>天候リスクが大きすぎる</h3>
+          <p>初学者への実機訓練は機体損耗・天候依存・飛行場所確保など、スクール運営コストを圧迫します。</p>
+          <div class="pain-flow">
+            <div class="pain-flow-step pf-problem">
+              <span class="pf-badge">課題</span>
+              <span class="pf-text">天候・場所・機体損耗で訓練効率が落ちる</span>
+            </div>
+            <div class="pain-flow-step pf-feature">
+              <span class="pf-badge">機能</span>
+              <span class="pf-text">実機プロポ接続 ＋ 全天候対応シミュレーター訓練</span>
+            </div>
+            <div class="pain-flow-step pf-result">
+              <span class="pf-badge">結果</span>
+              <span class="pf-text">コストを抑えながら安全に反復練習できる</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 解決バナー -->
+      <div class="solution-banner reveal">
+        <div>
+          <h3>3つの課題すべてに、<br>SkyAce for License は答えます。</h3>
+          <p>国土交通省の試験基準に完全準拠。自動採点・詳細レポート・実機プロポ接続で、指導品質を仕組みとして底上げします。</p>
+        </div>
+        <div class="solution-badges">
+          <div class="sol-badge"><span class="sol-badge-icon">🏛️</span><span class="sol-badge-text">国交省 試験基準完全準拠</span></div>
+          <div class="sol-badge"><span class="sol-badge-icon">📊</span><span class="sol-badge-text">自動採点 ＋ 詳細レポート</span></div>
+          <div class="sol-badge"><span class="sol-badge-icon">🎮</span><span class="sol-badge-text">実機プロポそのまま接続</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: pain(#f8fafc) → features(#fff) -->
+  <div class="wave-divider" style="background:#f8fafc;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,32 C360,64 720,0 1080,48 C1260,64 1380,20 1440,32 L1440,64 L0,64 Z" fill="#ffffff" />
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════════
+     SEC 3: 主要機能紹介（wireframe-light より）
+════════════════════════════════════ -->
+  <section class="features">
+    <div class="features-inner">
+      <h2 class="section-title reveal" style="text-align:center;">主要機能のご紹介</h2>
+
+      <div class="feature-row reveal">
+        <!-- Feature 01: 試験シナリオ選択画面 -->
+        <div class="feature-screen">
+          <div class="fs-chrome">
+            <div class="fs-dots"><span></span><span></span><span></span></div>
+            <span class="fs-title">試験シナリオ選択</span>
+          </div>
+          <div class="fs-body">
+            <div class="fs-scenario-list">
+              <div class="fs-scenario active">
+                <div class="fs-sc-left">
+                  <span class="fs-sc-badge">一等</span>
+                  <span class="fs-sc-name">水平移動（前後左右）</span>
+                </div>
+                <span class="fs-sc-status pass">合格</span>
+              </div>
+              <div class="fs-scenario">
+                <div class="fs-sc-left">
+                  <span class="fs-sc-badge">一等</span>
+                  <span class="fs-sc-name">スクエア飛行</span>
+                </div>
+                <span class="fs-sc-status current">実施中</span>
+              </div>
+              <div class="fs-scenario dim">
+                <div class="fs-sc-left">
+                  <span class="fs-sc-badge">一等</span>
+                  <span class="fs-sc-name">8の字飛行</span>
+                </div>
+                <span class="fs-sc-status">未実施</span>
+              </div>
+              <div class="fs-scenario dim">
+                <div class="fs-sc-left">
+                  <span class="fs-sc-badge two">二等</span>
+                  <span class="fs-sc-name">ホバリング</span>
+                </div>
+                <span class="fs-sc-status">未実施</span>
+              </div>
+            </div>
+            <div class="fs-bar-row">
+              <span class="fs-bar-label">試験音声</span>
+              <div class="fs-bar"><div class="fs-bar-fill" style="width:100%;background:#22c55e;"></div></div>
+              <span class="fs-bar-val on">ON</span>
+            </div>
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="feature-tag">● Feature 01</span>
+          <h3>実技試験シナリオを完全収録</h3>
+          <p>国土交通省の試験基準に準拠した飛行ルートと採点基準をシミュレート。試験官音声ガイド付きで、一人でも本番さながらの練習が可能です。</p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse reveal" style="transition-delay:.1s">
+        <!-- Feature 02: 採点レポート画面 -->
+        <div class="feature-screen">
+          <div class="fs-chrome">
+            <div class="fs-dots"><span></span><span></span><span></span></div>
+            <span class="fs-title">採点レポート — 田中 太郎</span>
+          </div>
+          <div class="fs-body">
+            <div class="fs-score-header">
+              <div class="fs-total-score">
+                <span class="fs-score-num">84</span>
+                <span class="fs-score-sub">/ 100点</span>
+              </div>
+              <div class="fs-verdict pass-badge">合格ライン突破</div>
+            </div>
+            <div class="fs-metrics">
+              <div class="fs-metric-row">
+                <span class="fs-m-label">水平移動精度</span>
+                <div class="fs-m-bar"><div class="fs-m-fill" style="width:91%;"></div></div>
+                <span class="fs-m-val">91%</span>
+              </div>
+              <div class="fs-metric-row">
+                <span class="fs-m-label">高度保持</span>
+                <div class="fs-m-bar"><div class="fs-m-fill" style="width:78%;background:#f59e0b;"></div></div>
+                <span class="fs-m-val" style="color:#f59e0b;">78%</span>
+              </div>
+              <div class="fs-metric-row">
+                <span class="fs-m-label">着陸精度</span>
+                <div class="fs-m-bar"><div class="fs-m-fill" style="width:88%;"></div></div>
+                <span class="fs-m-val">88%</span>
+              </div>
+            </div>
+            <div class="fs-pdf-btn">PDF出力</div>
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="feature-tag">● Feature 02</span>
+          <h3>自動採点 &amp; 詳細レポート</h3>
+          <p>各マニューバーをリアルタイムで採点。飛行ログを自動保存し、生徒ごとの上達曲線をグラフで確認できます。指導の質が変わります。</p>
+        </div>
+      </div>
+
+      <div class="feature-row reveal" style="transition-delay:.2s">
+        <!-- Feature 03: プロポ接続設定画面 -->
+        <div class="feature-screen">
+          <div class="fs-chrome">
+            <div class="fs-dots"><span></span><span></span><span></span></div>
+            <span class="fs-title">プロポ接続設定</span>
+          </div>
+          <div class="fs-body">
+            <div class="fs-connect-status">
+              <div class="fs-connect-dot"></div>
+              <span class="fs-connect-label">Futaba T10J — 接続済み</span>
+            </div>
+            <div class="fs-propo-list">
+              <div class="fs-propo-item connected">
+                <span class="fs-propo-name">Futaba T6K / T10J</span>
+                <span class="fs-propo-badge ok">対応</span>
+              </div>
+              <div class="fs-propo-item connected">
+                <span class="fs-propo-name">Spektrum InterLink DX</span>
+                <span class="fs-propo-badge ok">対応</span>
+              </div>
+              <div class="fs-propo-item">
+                <span class="fs-propo-name">その他主要メーカー</span>
+                <span class="fs-propo-badge">要確認</span>
+              </div>
+            </div>
+            <div class="fs-bar-row" style="margin-top:10px;">
+              <span class="fs-bar-label">信号強度</span>
+              <div class="fs-bar"><div class="fs-bar-fill" style="width:96%;"></div></div>
+              <span class="fs-bar-val on">良好</span>
+            </div>
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="feature-tag">● Feature 03</span>
+          <h3>実機プロポをそのまま接続</h3>
+          <p>主要プロポメーカーに対応。「シミュレーターだから操作感が違う」という問題を解消し、試験会場での違和感をゼロにします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+     SEC 4: PERSONA
+════════════════════════════════════ -->
+  <section class="persona-sec" id="persona">
+    <h2 class="sec-head reveal">どのプランが<br>あなたのスクールに合う？</h2>
+    <p class="sec-sub reveal">カードをクリックすると、そのプランの詳細が下の比較表に表示されます。</p>
+    <div class="persona-grid">
+
+      <div class="persona-card pc-basic reveal" data-plan="basic">
+        <span class="persona-plan-label">● Basic</span>
+        <span class="persona-icon">🏫</span>
+        <h3>まず試したい<br>小規模スクール</h3>
+        <p>生徒数10名以下、1教室から。コストを抑えて基本機能で試験対策を始めたい。</p>
+        <div class="persona-tags">
+          <span class="p-tag">二等無人航空操縦士</span>
+          <span class="p-tag">基本試験モード</span>
+          <span class="p-tag">採点機能</span>
+        </div>
+        <div class="persona-price">¥385,000（税込）</div>
+      </div>
+
+      <div class="persona-card pc-pro reveal" style="transition-delay:.1s" data-plan="pro">
+        <span class="persona-plan-label">★ Pro — 最もご好評</span>
+        <span class="persona-icon">🚀</span>
+        <h3>複数台で運用したい<br>中規模スクール</h3>
+        <p>複数台同時運用 + 詳細な採点レポートでスクール品質を上げたい。</p>
+        <div class="persona-tags">
+          <span class="p-tag">一等無人航空機操縦士</span>
+          <span class="p-tag">基本試験モード</span>
+          <span class="p-tag">採点機能</span>
+        </div>
+        <div class="persona-price">¥880,000（税込）</div>
+      </div>
+
+      <div class="persona-card pc-ent reveal" style="transition-delay:.2s" data-plan="ent">
+        <span class="persona-plan-label">◆ Enterprise</span>
+        <span class="persona-icon">🏢</span>
+        <h3>法人・グループ展開する<br>大規模運営</h3>
+        <p>複数拠点・多数インストラクター・システム連携まで対応。</p>
+        <div class="persona-tags">
+          <span class="p-tag">台数相談</span>
+          <span class="p-tag">カスタマイズ</span>
+          <span class="p-tag">専任担当</span>
+          <span class="p-tag">SLA保証</span>
+        </div>
+        <div class="persona-price">¥1,100,000〜（税込）</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+     SEC 5: COMPARISON
+════════════════════════════════════ -->
+  <section class="compare-sec" id="compare">
+    <div class="compare-inner">
+      <h2 class="sec-head reveal">機能を比較する</h2>
+      <p class="sec-sub reveal">タブを切り替えると、そのプランの機能詳細が確認できます。</p>
+
+      <div class="plan-tabs reveal" id="compare-tabs">
+        <button class="plan-tab" data-plan="basic">Basic</button>
+        <button class="plan-tab active-pro" data-plan="pro">Pro</button>
+        <button class="plan-tab" data-plan="ent">Enterprise</button>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="compare-table">
+          <colgroup>
+            <col style="width:40%">
+            <col style="width:20%">
+            <col style="width:20%">
+            <col style="width:20%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="th-feature">機能</th>
+              <th class="th-plan th-basic" id="th-basic">Basic<span class="plan-price">¥385,000<sub>税込</sub></span></th>
+              <th class="th-plan th-pro" id="th-pro">
+                <div class="recommended-badge">おすすめ</div>
+                Pro<span class="plan-price">¥880,000<sub>税込</sub></span>
+              </th>
+              <th class="th-plan th-ent" id="th-ent">Enterprise<span class="plan-price">¥1,100,000<sub>税込〜</sub></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cat-row">
+              <td colspan="4">シミュレーション機能</td>
+            </tr>
+            <tr>
+              <td>実技試験シナリオ（二等無人航空操縦士 実地試験）</td>
+              <td class="td-basic"><span class="check-yes-basic">✓</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>実技試験シナリオ（一等無人航空操縦士 実地試験）</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>試験官音声ガイド</td>
+              <td class="td-basic"><span class="check-yes-basic">✓</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>実機プロポ接続対応</td>
+              <td class="td-basic"><span class="check-yes-basic">✓</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>自由飛行練習モード</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>夜間・悪天候シナリオ</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr class="cat-row">
+              <td colspan="4">採点・レポート</td>
+            </tr>
+            <tr>
+              <td>自動採点</td>
+              <td class="td-basic"><span class="check-yes-basic">✓</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>飛行ログ記録（基本）</td>
+              <td class="td-basic"><span class="check-yes-basic">✓</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>詳細レポート（PDF出力）</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>生徒別上達グラフ</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>管理者ダッシュボード</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>API・LMS連携</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-no">—</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr class="cat-row">
+              <td colspan="4">ライセンス・運用</td>
+            </tr>
+            <tr>
+              <td>マルチ拠点対応</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-no">—</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>カスタマイズ開発</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-no">—</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr class="cat-row">
+              <td colspan="4">サポート</td>
+            </tr>
+            <tr>
+              <td>メールサポート</td>
+              <td class="td-basic"><span class="check-yes-basic">✓</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>電話・チャットサポート</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-yes-pro">✓</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>専任カスタマーサクセス</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-no">—</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+            <tr>
+              <td>オンサイト導入支援</td>
+              <td class="td-basic"><span class="check-no">—</span></td>
+              <td class="td-pro"><span class="check-no">—</span></td>
+              <td class="td-ent"><span class="check-yes-ent">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mobile-plan-panel" id="mobile-panel"></div>
+
+    </div>
+  </section>
+
+  <!-- wave: compare-sec(#fff) → pricing-sec(#f0f9ff) -->
+  <div class="wave-divider" style="background:#ffffff;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,32 C180,64 360,0 540,32 C720,64 900,0 1080,32 C1260,64 1380,20 1440,32 L1440,64 L0,64 Z"
+        fill="#f0f9ff" />
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════════
+     SEC 6: PRICING CARDS
+════════════════════════════════════ -->
+  <section class="pricing-sec" id="pricing">
+    <h2 class="sec-head reveal">シンプルな<br>ワンタイム価格</h2>
+    <p class="sec-sub reveal">サブスクなし・月額なし。買い切りで長期運用できます。</p>
+    <div class="pricing-grid">
+
+      <div class="price-card pc-b reveal" data-plan="basic">
+        <span class="price-card-label">● Basic</span>
+        <h3>Basic</h3>
+        <p class="tagline">まず1台。小さく始めて確かめる。</p>
+        <div class="amount">¥385,000<sub>税込</sub></div>
+        <p class="tax-note">買い切り / 1ライセンス</p>
+        <div class="divider"></div>
+        <ul class="feat-list">
+          <li><span class="fi">✅</span>一等・二等実技試験シナリオ</li>
+          <li><span class="fi">✅</span>試験官音声ガイド</li>
+          <li><span class="fi">✅</span>実機プロポ接続</li>
+          <li><span class="fi">✅</span>自動採点・飛行ログ（基本）</li>
+          <li><span class="fi">✅</span>メールサポート</li>
+          <li class="dimmed"><span class="fi">⬜</span>詳細レポート・PDF出力</li>
+          <li class="dimmed"><span class="fi">⬜</span>複数台同時使用</li>
+        </ul>
+        <button class="price-card-btn"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">体験版を試す</button>
+      </div>
+
+      <div class="price-card pc-p reveal card-selected" style="transition-delay:.1s" data-plan="pro">
+        <div class="popular-band">最もご好評</div>
+        <span class="price-card-label">★ Pro</span>
+        <h3>Pro</h3>
+        <p class="tagline">本格運用。3台同時 + 詳細分析。</p>
+        <div class="amount">¥880,000<sub>税込</sub></div>
+        <p class="tax-note">買い切り / 1ライセンス同時使用可</p>
+        <div class="divider"></div>
+        <ul class="feat-list">
+          <li><span class="fi">✅</span>Basicの全機能</li>
+          <li><span class="fi">✅</span>自由飛行・悪天候シナリオ</li>
+          <li><span class="fi">✅</span>詳細レポート・PDF出力</li>
+          <li><span class="fi">✅</span>生徒別上達グラフ</li>
+          <li><span class="fi">✅</span>管理者ダッシュボード</li>
+          <li><span class="fi">✅</span>3台同時使用ライセンス</li>
+          <li><span class="fi">✅</span>電話・チャットサポート</li>
+        </ul>
+        <button class="price-card-btn"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">▶ 無料体験版を入手する</button>
+      </div>
+
+      <div class="price-card pc-e reveal" style="transition-delay:.2s" data-plan="ent">
+        <span class="price-card-label">◆ Enterprise</span>
+        <h3>Enterprise</h3>
+        <p class="tagline">大規模展開。全機能 + 専任サポート。</p>
+        <div class="amount">¥1,100,000<sub>税込〜</sub></div>
+        <p class="tax-note">買い切り / ライセンス数要相談</p>
+        <div class="divider"></div>
+        <ul class="feat-list">
+          <li><span class="fi">✅</span>Proの全機能</li>
+          <li><span class="fi">✅</span>ライセンス数・台数は要相談</li>
+          <li><span class="fi">✅</span>マルチ拠点対応</li>
+          <li><span class="fi">✅</span>API・LMS連携</li>
+          <li><span class="fi">✅</span>カスタマイズ開発対応</li>
+          <li><span class="fi">✅</span>専任カスタマーサクセス</li>
+          <li><span class="fi">✅</span>オンサイト導入支援</li>
+        </ul>
+        <button class="price-card-btn"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">お問い合わせ・見積もり</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+     SEC 7: 事例紹介（wireframe-light より）
+════════════════════════════════════ -->
+  <section class="social">
+    <h2 class="section-title reveal">導入効果は、数字で伝わる。</h2>
+    <p class="section-sub reveal">全国120以上のドローンスクールに導入いただいた実績です。</p>
+    <div class="stats-row reveal">
+      <div class="stat-item">
+        <strong data-count="93" data-suffix="%">93%</strong>
+        <span>合格率改善を実感</span>
+      </div>
+      <div class="stat-item">
+        <strong data-count="120" data-suffix="+">120+</strong>
+        <span>導入スクール数</span>
+      </div>
+      <div class="stat-item">
+        <strong data-count="4.8" data-decimals="1">4.8</strong>
+        <span>満足度スコア / 5.0</span>
+      </div>
+      <div class="stat-item">
+        <strong data-count="32" data-suffix="%" data-prefix="-">-32%</strong>
+        <span>実機コスト削減</span>
+      </div>
+    </div>
+    <p style="font-size:11px;color:#94a3b8;text-align:center;margin-bottom:48px;">※ 導入スクールへのアンケート調査より（2025年実施、n=87）</p>
+    <div class="testimonials">
+      <div class="testi-card reveal">
+        <p>「悪天候でもカリキュラムが止まらなくなりました。導入3ヶ月で合格率が上がり、講習スケジュールの安定感が変わりました。」</p>
+        <cite>
+          <div class="avatar" style="background:linear-gradient(135deg,#0284c7,#38bdf8);font-size:14px;font-weight:800;color:#fff;font-style:normal;">ド</div>
+          <div>
+            <strong>○○ドローンスクール</strong><br>
+            代表インストラクター
+          </div>
+        </cite>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s">
+        <p>「採点の説明が感覚頼りではなくなり、生徒へのフィードバックが明確になりました。教官間の評価基準も揃いました。」</p>
+        <cite>
+          <div class="avatar" style="background:linear-gradient(135deg,#0369a1,#0284c7);font-size:14px;font-weight:800;color:#fff;font-style:normal;">ア</div>
+          <div>
+            <strong>△△アカデミー</strong><br>
+            教務担当
+          </div>
+        </cite>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s">
+        <p>「初期練習をSkyAceに寄せたことで、実機の破損や準備コストが減少。安全面と利益面の両方に効いています。」</p>
+        <cite>
+          <div class="avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8);font-size:14px;font-weight:800;color:#fff;font-style:normal;">フ</div>
+          <div>
+            <strong>□□フライトスクール</strong><br>
+            運営統括
+          </div>
+        </cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+     SEC 8: 診断セレクター
+════════════════════════════════════ -->
+  <section class="selector-sec">
+    <h2 class="sec-head reveal">どれを選べばいい？<br>3秒で診断します</h2>
+    <p class="sec-sub reveal">あてはまる状況をクリックしてください。</p>
+    <div class="selector-box reveal">
+      <h3>現在の運営規模に近いのはどれですか？</h3>
+      <div class="q-options">
+        <div class="q-opt" data-plan="basic">
+          <div class="q-opt-icon">🌱</div>
+          <div class="q-opt-text">
+            <h4>1〜2名のインストラクターで小さく運営中</h4>
+            <p>まず試したい。低コストで始めたい。</p>
+          </div>
+          <div class="q-opt-arrow">→</div>
+        </div>
+        <div class="q-opt" data-plan="pro">
+          <div class="q-opt-icon">📈</div>
+          <div class="q-opt-text">
+            <h4>月10〜30名の生徒を複数インストラクターで指導</h4>
+            <p>データで指導品質を上げたい。複数台で回したい。</p>
+          </div>
+          <div class="q-opt-arrow">→</div>
+        </div>
+        <div class="q-opt" data-plan="ent">
+          <div class="q-opt-icon">🏢</div>
+          <div class="q-opt-text">
+            <h4>複数拠点 / 法人研修・企業内訓練として導入予定</h4>
+            <p>大人数・複数拠点・既存システムとの連携が必要。</p>
+          </div>
+          <div class="q-opt-arrow">→</div>
+        </div>
+      </div>
+      <div class="selector-result" id="selector-result">
+        <div class="result-label">あなたへのおすすめ</div>
+        <div class="result-plan" id="result-plan">Pro プラン</div>
+        <div class="result-desc" id="result-desc">複数台運用と詳細レポートで、スクールの品質と合格率を向上させるのに最適です。まずは無料体験版でお試しください。</div>
+        <button class="result-cta-btn" id="result-cta">▶ 無料体験版を入手する</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+     SEC 9: 動作環境
+════════════════════════════════════ -->
+  <section class="sysreq-sec">
+    <div class="sysreq-inner">
+      <h2 class="sec-head reveal">動作環境</h2>
+      <p class="sec-sub reveal">SkyAce は以下の環境での動作を推奨しています。</p>
+      <div class="sysreq-table-wrap reveal">
+        <table class="sysreq-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>推奨スペック</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sysreq-icon">GPU</span></td>
+              <td>NVIDIA GeForce GTX 1650Ti 以上</td>
+            </tr>
+            <tr>
+              <td><span class="sysreq-icon">RAM</span></td>
+              <td>16GB 以上</td>
+            </tr>
+            <tr>
+              <td><span class="sysreq-icon">CPU</span></td>
+              <td>Intel Core i5 以上</td>
+            </tr>
+            <tr>
+              <td><span class="sysreq-icon">OS</span></td>
+              <td>Windows 11（64bit）</td>
+            </tr>
+            <tr>
+              <td><span class="sysreq-icon">対応プロポ</span></td>
+              <td>Futaba T6K / T10J + WSC-1、Spektrum InterLink DX</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sysreq-note">※ 上記は推奨スペックです。最低動作環境については別途お問い合わせください。</p>
+    </div>
+  </section>
+
+  <!-- wave: sysreq(#f8fafc) → faq(#fff) -->
+  <div class="wave-divider" style="background:#f8fafc;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,24 C480,64 960,0 1440,40 L1440,64 L0,64 Z" fill="#ffffff" />
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════════
+     SEC FAQ: よくあるご質問
+════════════════════════════════════ -->
+  <section class="faq-sec" id="faq">
+    <div class="faq-inner">
+      <span class="hero-eyebrow" style="margin-bottom:24px;">よくあるご質問</span>
+      <h2 class="sec-head reveal">導入前の疑問を、<br>まとめて解消します。</h2>
+      <p class="sec-sub reveal">ご検討中のスクール担当者の方からよくいただく質問にお答えします。</p>
+
+      <div class="faq-list">
+
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">
+              <span class="faq-q-badge">Q</span>
+              無料体験版では何が確認できますか？
+            </span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>実際の操作感・採点UI・基本的なシナリオ飛行・プロポ接続の流れなど、導入判断に必要な主要機能をご確認いただけます。体験版の利用期間に制限はありませんので、じっくりお試しください。</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.05s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">
+              <span class="faq-q-badge">Q</span>
+              実機プロポはそのまま使えますか？
+            </span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Futaba T6K / T10J（WSC-1経由）および Spektrum InterLink DX に対応しています。その他のプロポについては接続可否をお問い合わせください。実際の操縦感をそのままシミュレーターで再現できます。</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.1s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">
+              <span class="faq-q-badge">Q</span>
+              複数教室・複数拠点での利用は可能ですか？
+            </span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Pro プランは3台同時使用ライセンスに対応。Enterprise プランでは拠点数・台数を柔軟にご相談いただけます。また、マルチ拠点間でのデータ共有・管理者ダッシュボードもEnterpriseでご利用いただけます。</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.15s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">
+              <span class="faq-q-badge">Q</span>
+              一等・二等、両方の試験シナリオに対応していますか？
+            </span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>はい。一等・二等無人航空機操縦士の実技試験シナリオ両方を収録しています。Basic プランは二等対応、Pro・Enterprise プランでは一等・二等両方をご利用いただけます。夜間・悪天候シナリオはPro以上でご利用可能です。</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.2s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">
+              <span class="faq-q-badge">Q</span>
+              サポート体制はどうなっていますか？
+            </span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>全プランにメールサポートが含まれます。Pro プランでは電話・チャットサポートを追加。Enterprise プランでは専任カスタマーサクセス担当が付き、オンサイト導入支援まで対応しています。導入初期の不安をしっかりサポートします。</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.25s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">
+              <span class="faq-q-badge">Q</span>
+              買い切り価格ですか？月額料金はかかりますか？
+            </span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>すべてのプランが買い切り（永続ライセンス）です。追加の月額費用は発生しません。導入後も安心してご利用いただけます。アップデートの提供条件については別途お問い合わせください。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: faq(#fff) → cta-triple(blue) -->
+  <div class="wave-divider" style="background:#fff;">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0284c7" />
+          <stop offset="60%" stop-color="#0ea5e9" />
+          <stop offset="100%" stop-color="#38bdf8" />
+        </linearGradient>
+      </defs>
+      <path d="M0,16 C360,56 720,0 1080,40 C1260,56 1380,24 1440,16 L1440,64 L0,64 Z" fill="url(#waveGrad1)" />
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════════
+     SEC 10: プラン別CTA
+════════════════════════════════════ -->
+  <section class="cta-triple">
+    <h2 class="sec-head reveal">今すぐ、次の一歩を。</h2>
+    <p class="sec-sub reveal">どのプランも体験版から始められます。</p>
+    <div class="cta-triple-grid">
+      <div class="cta-card cta-b reveal">
+        <span class="cta-card-plan">● Basic</span>
+        <h3>まず1台、試してみる</h3>
+        <p>体験版をダウンロードして、実際の操作感を確かめてください。</p>
+        <button class="cta-card-btn js-scroll-contact">体験版をダウンロード（無料）</button>
+      </div>
+      <div class="cta-card cta-p reveal" style="transition-delay:.1s">
+        <span class="cta-card-plan">★ Pro — おすすめ</span>
+        <h3>複数台で本格導入する</h3>
+        <p>体験版 → 担当者ご相談でスムーズに導入開始できます。</p>
+        <button class="cta-card-btn js-scroll-contact">▶ 無料体験版を入手する</button>
+      </div>
+      <div class="cta-card cta-e reveal" style="transition-delay:.2s">
+        <span class="cta-card-plan">◆ Enterprise</span>
+        <h3>法人・複数拠点の導入相談</h3>
+        <p>要件・規模・カスタマイズの内容を担当者にご相談ください。</p>
+        <button class="cta-card-btn js-scroll-contact">お問い合わせ・見積もり依頼</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+     SEC 11: お問い合わせ（wireframe-light より）
+════════════════════════════════════ -->
+  <section class="contact-sec" id="contact">
+    お問い合わせフォーム設置(スコープ外)
+  </section>
+
+  <!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+  <footer>
+    <p style="margin-bottom:6px;"><strong>SkyAce for License</strong> — 株式会社 NDD</p>
+    <p>© 2026 NDD. All Rights Reserved. ／ <a href="#" style="color:#94a3b8;">プライバシーポリシー</a> ／ <a href="#"
+        style="color:#94a3b8;">利用規約</a></p>
+  </footer>
+
+  <!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+  <script>
+    /* ── Japan Drone 2026 カウントダウン ── */
+    function updateCountdown() {
+      const target = new Date('2026-06-03T09:00:00+09:00');
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        ['jd-days', 'jd-hours', 'jd-mins', 'jd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+        return;
+      }
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('jd-days').textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById('jd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('jd-mins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('jd-secs').textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ── Japan Drone セクション パーティクル ── */
+    const jdpc = document.getElementById('jd-particles');
+    const jdColors = ['rgba(249,115,22,VAL)', 'rgba(251,146,60,VAL)', 'rgba(253,186,116,VAL)', 'rgba(56,189,248,VAL)'];
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const s = Math.random() * 6 + 2;
+      const col = jdColors[Math.floor(Math.random() * jdColors.length)];
+      const op = (Math.random() * .35 + .1).toFixed(2);
+      p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;bottom:${Math.random() * 25}%;animation-duration:${Math.random() * 14 + 8}s;animation-delay:${Math.random() * 10}s;background:${col.replace('VAL', op)};`;
+      jdpc.appendChild(p);
+    }
+
+    /* ── スクロールプログレスバー ── */
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      bar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+    });
+
+    /* ── スクロールリビール ── */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ── パーティクル (ダークヒーロー用 — 小さく薄め) ── */
+    const pc = document.getElementById('particles-container');
+    const particleColors = [
+      'rgba(56,189,248,VAL)',
+      'rgba(125,211,252,VAL)',
+      'rgba(14,165,233,VAL)',
+      'rgba(167,139,250,VAL)',
+      'rgba(52,211,153,VAL)',
+    ];
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const s = Math.random() * 4 + 1;
+      const col = particleColors[Math.floor(Math.random() * particleColors.length)];
+      const opacity = (Math.random() * .5 + .2).toFixed(2);
+      p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;bottom:${Math.random() * 30}%;animation-duration:${Math.random() * 16 + 10}s;animation-delay:${Math.random() * 12}s;background:${col.replace('VAL', opacity)};`;
+      pc.appendChild(p);
+    }
+
+    /* ── カウントアップアニメーション ── */
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const decimals = parseInt(el.dataset.decimals) || 0;
+        const duration = 1800;
+        const step = 16;
+        let current = 0;
+        const increment = target / (duration / step);
+        const timer = setInterval(() => {
+          current = Math.min(current + increment, target);
+          el.textContent = prefix + current.toFixed(decimals) + suffix;
+          if (current >= target) clearInterval(timer);
+        }, step);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+    /* ══════════════════════════════════════
+       プラン状態管理
+    ══════════════════════════════════════ */
+    let currentPlan = 'pro';
+
+    const planData = {
+      basic: {
+        name: 'Basic', price: '¥385,000', tax: '税込 / 1ライセンス',
+        cls: 'pl-basic', checkCls: 'check-yes-basic',
+        cats: [
+          {
+            cat: 'シミュレーション機能', feats: [
+              { label: '実技試験シナリオ（一等・二等）', ok: true },
+              { label: '試験官音声ガイド', ok: true },
+              { label: '実機プロポ接続対応', ok: true },
+              { label: '自由飛行練習モード', ok: false },
+              { label: '夜間・悪天候シナリオ', ok: false },
+            ]
+          },
+          {
+            cat: '採点・レポート', feats: [
+              { label: '自動採点', ok: true },
+              { label: '飛行ログ記録（基本）', ok: true },
+              { label: '詳細レポート・PDF出力', ok: false },
+              { label: '生徒別上達グラフ', ok: false },
+              { label: '管理者ダッシュボード', ok: false },
+              { label: 'API・LMS連携', ok: false },
+            ]
+          },
+          {
+            cat: 'ライセンス・運用', feats: [
+              { label: '同時使用ライセンス数', ok: true, note: '1台' },
+              { label: 'マルチ拠点対応', ok: false },
+              { label: 'カスタマイズ開発', ok: false },
+            ]
+          },
+          {
+            cat: 'サポート', feats: [
+              { label: 'メールサポート', ok: true },
+              { label: '電話・チャットサポート', ok: false },
+              { label: '専任カスタマーサクセス', ok: false },
+              { label: 'オンサイト導入支援', ok: false },
+            ]
+          },
+        ]
+      },
+      pro: {
+        name: 'Pro', price: '¥880,000', tax: '税込 / 3ライセンス同時使用可',
+        cls: 'pl-pro', checkCls: 'check-yes-pro',
+        cats: [
+          {
+            cat: 'シミュレーション機能', feats: [
+              { label: '実技試験シナリオ（一等・二等）', ok: true },
+              { label: '試験官音声ガイド', ok: true },
+              { label: '実機プロポ接続対応', ok: true },
+              { label: '自由飛行練習モード', ok: true },
+              { label: '夜間・悪天候シナリオ', ok: true },
+            ]
+          },
+          {
+            cat: '採点・レポート', feats: [
+              { label: '自動採点', ok: true },
+              { label: '飛行ログ記録（基本）', ok: true },
+              { label: '詳細レポート・PDF出力', ok: true },
+              { label: '生徒別上達グラフ', ok: true },
+              { label: '管理者ダッシュボード', ok: true },
+              { label: 'API・LMS連携', ok: false },
+            ]
+          },
+          {
+            cat: 'ライセンス・運用', feats: [
+              { label: '同時使用ライセンス数', ok: true, note: '3台' },
+              { label: 'マルチ拠点対応', ok: false },
+              { label: 'カスタマイズ開発', ok: false },
+            ]
+          },
+          {
+            cat: 'サポート', feats: [
+              { label: 'メールサポート', ok: true },
+              { label: '電話・チャットサポート', ok: true },
+              { label: '専任カスタマーサクセス', ok: false },
+              { label: 'オンサイト導入支援', ok: false },
+            ]
+          },
+        ]
+      },
+      ent: {
+        name: 'Enterprise', price: '¥1,100,000〜', tax: '税込 / ライセンス数要相談',
+        cls: 'pl-ent', checkCls: 'check-yes-ent',
+        cats: [
+          {
+            cat: 'シミュレーション機能', feats: [
+              { label: '実技試験シナリオ（一等・二等）', ok: true },
+              { label: '試験官音声ガイド', ok: true },
+              { label: '実機プロポ接続対応', ok: true },
+              { label: '自由飛行練習モード', ok: true },
+              { label: '夜間・悪天候シナリオ', ok: true },
+            ]
+          },
+          {
+            cat: '採点・レポート', feats: [
+              { label: '自動採点', ok: true },
+              { label: '飛行ログ記録（基本）', ok: true },
+              { label: '詳細レポート・PDF出力', ok: true },
+              { label: '生徒別上達グラフ', ok: true },
+              { label: '管理者ダッシュボード', ok: true },
+              { label: 'API・LMS連携', ok: true },
+            ]
+          },
+          {
+            cat: 'ライセンス・運用', feats: [
+              { label: '同時使用ライセンス数', ok: true, note: '要相談' },
+              { label: 'マルチ拠点対応', ok: true },
+              { label: 'カスタマイズ開発', ok: true },
+            ]
+          },
+          {
+            cat: 'サポート', feats: [
+              { label: 'メールサポート', ok: true },
+              { label: '電話・チャットサポート', ok: true },
+              { label: '専任カスタマーサクセス', ok: true },
+              { label: 'オンサイト導入支援', ok: true },
+            ]
+          },
+        ]
+      }
+    };
+
+    function renderMobilePanel(plan) {
+      const d = planData[plan];
+      let html = `<div class="mobile-feat-list ${d.cls} panel-fade">
+    <div class="mobile-feat-header">
+      <div class="mf-plan-name">${d.name}</div>
+      <div class="mf-price">${d.price}<span style="font-size:13px;font-weight:400;color:#94a3b8;"> ${d.tax}</span></div>
+    </div>`;
+      d.cats.forEach(c => {
+        html += `<div class="mobile-cat">${c.cat}</div>`;
+        c.feats.forEach(f => {
+          const icon = f.ok ? (plan === 'basic' ? '✅' : plan === 'pro' ? '🔹' : '🔷') : '⬜';
+          const cls = f.ok ? 'mf-label' : 'mf-label muted';
+          const note = f.note ? `　<span style="font-weight:700;">${f.note}</span>` : '';
+          html += `<div class="mobile-feat-row"><span class="mf-icon">${icon}</span><span class="${cls}">${f.label}${note}</span></div>`;
+        });
+      });
+      html += '</div>';
+      document.getElementById('mobile-panel').innerHTML = html;
+    }
+
+    function highlightTableColumn(plan) {
+      ['basic', 'pro', 'ent'].forEach(c => {
+        document.getElementById('th-' + c).classList.remove('th-highlighted');
+        document.querySelectorAll('.td-' + c).forEach(td => td.classList.remove('td-highlighted'));
+      });
+      document.getElementById('th-' + plan).classList.add('th-highlighted');
+      document.querySelectorAll('.td-' + plan).forEach(td => td.classList.add('td-highlighted'));
+    }
+
+    function highlightPricingCard(plan) {
+      document.querySelectorAll('.price-card').forEach(card => {
+        card.classList.remove('card-selected');
+        if (card.dataset.plan === plan) card.classList.add('card-selected');
+      });
+    }
+
+    function activateTab(plan) {
+      document.querySelectorAll('.plan-tab').forEach(tab => {
+        tab.classList.remove('active-basic', 'active-pro', 'active-ent');
+        if (tab.dataset.plan === plan) tab.classList.add('active-' + plan);
+      });
+    }
+
+    function activatePersonaCard(plan) {
+      document.querySelectorAll('.persona-card').forEach(card => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+        if (card.dataset.plan === plan) {
+          card.style.transform = 'translateY(-8px) scale(1.02)';
+        }
+      });
+    }
+
+    function switchPlan(plan) {
+      currentPlan = plan;
+      activateTab(plan);
+      highlightTableColumn(plan);
+      renderMobilePanel(plan);
+      highlightPricingCard(plan);
+      activatePersonaCard(plan);
+    }
+
+    /* ── タブクリック ── */
+    document.querySelectorAll('.plan-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchPlan(tab.dataset.plan));
+    });
+
+    /* ── ペルソナカードクリック ── */
+    document.querySelectorAll('.persona-card').forEach(card => {
+      card.addEventListener('click', () => {
+        switchPlan(card.dataset.plan);
+        document.getElementById('compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ── プライシングカードクリック ── */
+    document.querySelectorAll('.price-card').forEach(card => {
+      card.addEventListener('click', () => switchPlan(card.dataset.plan));
+    });
+
+    /* ── 診断セレクター ── */
+    const selectorData = {
+      basic: {
+        plan: 'Basic プラン', cls: 'res-basic',
+        desc: '1台からリーズナブルに始めるのに最適です。まずは無料体験版でお試しください。',
+        cta: '体験版をダウンロード（無料）'
+      },
+      pro: {
+        plan: 'Pro プラン', cls: '',
+        desc: '複数台運用と詳細レポートで、スクールの品質と合格率を向上させるのに最適です。',
+        cta: '▶ 無料体験版を入手する'
+      },
+      ent: {
+        plan: 'Enterprise プラン', cls: 'res-ent',
+        desc: '複数拠点・大規模運用・システム連携まで対応。担当者にご相談ください。',
+        cta: 'お問い合わせ・見積もり依頼'
+      }
+    };
+    document.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const plan = opt.dataset.plan;
+        const d = selectorData[plan];
+        document.querySelectorAll('.q-opt').forEach(o => o.className = 'q-opt');
+        opt.classList.add('selected-' + plan);
+        const res = document.getElementById('selector-result');
+        res.className = 'selector-result ' + d.cls;
+        document.getElementById('result-plan').textContent = d.plan;
+        document.getElementById('result-desc').textContent = d.desc;
+        document.getElementById('result-cta').textContent = d.cta;
+        switchPlan(plan);
+      });
+    });
+
+    /* ── 診断結果CTAボタン → お問い合わせへスクロール ── */
+    document.getElementById('result-cta').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ── SEC10 CTAボタン → お問い合わせへスクロール ── */
+    document.querySelectorAll('.js-scroll-contact').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* ── 初期表示 ── */
+    switchPlan('pro');
+
+    /* ── ナビ アクティブセクション追跡 ── */
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sectionMap = {};
+    navLinks.forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      const sec = document.getElementById(id);
+      if (sec) sectionMap[id] = a;
+    });
+    const activeObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const link = sectionMap[e.target.id];
+        if (!link) return;
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('nav-active'));
+          link.classList.add('nav-active');
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '-60px 0px -40% 0px' });
+    Object.keys(sectionMap).forEach(id => {
+      const sec = document.getElementById(id);
+      if (sec) activeObs.observe(sec);
+    });
+    /* ── FAQ アコーディオン ── */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+  </script>
+</body>
+
+</html>
